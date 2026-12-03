@@ -71,6 +71,8 @@ async function api(req,env,path){const db=env.DB;if(!db)return J({error:'no data
   if(path==='/api/photo'&&m==='DELETE'){await db.prepare('DELETE FROM photos WHERE uid=? AND id=?').bind(u.id,String(b.id||'')).run();return J({ok:true});}
   if(path==='/api/profile'&&m==='POST'){await db.prepare('UPDATE users SET emoji=?,color=? WHERE id=?').bind(String(b.emoji||u.emoji).slice(0,8),String(b.color||u.color).slice(0,9),u.id).run();return J({ok:true});}
   if(path.startsWith('/api/admin/')){if(!u.admin)return J({error:'Only the admin can do this'},403);
+    const first=await db.prepare('SELECT id FROM users ORDER BY created LIMIT 1').first(),isFirst=first&&b.id===first.id;
+    if(isFirst&&(path==='/api/admin/remove'||(path==='/api/admin/promote'&&!b.admin)))return J({error:'Account 1 can never be removed'},403);
     if(path==='/api/admin/invite'&&m==='POST'){if(!okCode(b.invite))return J({error:'Invite code: 4–20 characters'},400);const s=rnd(16);await db.prepare("INSERT INTO config(k,v) VALUES('invite',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(s+':'+await hashCode(b.invite,s)).run();return J({ok:true});}
     if(path==='/api/admin/remove'&&m==='POST'){if(b.id===u.id)return J({error:"You can't remove yourself"},400);await db.batch([db.prepare('DELETE FROM users WHERE id=?').bind(b.id),db.prepare('DELETE FROM sessions WHERE uid=?').bind(b.id),db.prepare('DELETE FROM data WHERE uid=?').bind(b.id),db.prepare('DELETE FROM pub WHERE uid=?').bind(b.id),db.prepare('DELETE FROM photos WHERE uid=?').bind(b.id)]);return J({ok:true});}
     if(path==='/api/admin/promote'&&m==='POST'){if(b.id===u.id&&!b.admin){const n=(await db.prepare('SELECT COUNT(*) c FROM users WHERE admin=1').first()).c;if(n<2)return J({error:'You are the only admin'},400);}
