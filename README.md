@@ -1,83 +1,44 @@
-# 🏀 אתר הליגה – הוראות
+# Train & Play
 
-אתר סטטיסטיקה לליגת כדורסל: טבלה, משחקים, בוקס סקור, מובילים, דף לכל קבוצה ולכל שחקן.
-מנהל עם סיסמה מעדכן הכול, וכל מי שנכנס לאתר רואה את אותם נתונים.
+Nitay's training + basketball app:
+- Plans: Hoops, Hands & Legs, Pull-Ups, Jump High, Push-Ups
+- Basketball log, season schedule, tests and coach notes
+- Basketball: shot chart, player card, season goals, 4 challenges (free throws, threes, right-hand layups, around the world), opponent notes, game-day mode, 7 tests on test days A and B (6 a year) + mini tests (all 7 twice a year), records wall
+- Journal (with Daylio-style activities and Year in Pixels), food log
+- School: timetable, exams + study plans, homework, past grades and targets
+- Life: water, stretch + warm-up timer, screen time, bedtime, injuries, height & reach, savings goals
+- Week & month page: what's coming, totals, pop-ups, countdowns, Wrapped
+- Streak board, month in photos, notification options
+- Search, quick-add button, weekly auto backup
+- Calendar and badges
 
-## מה יש בתיקייה
-- `index.html` – האתר עצמו
-- `api.mjs` – השרת הקטן ששומר את הנתונים
-- `netlify.toml`, `package.json` – הגדרות ל-Netlify
+It's a plain website with no build step, so it works on Cloudflare Pages straight away.
 
-כל הקבצים באותה תיקייה – מעלים את כולם יחד.
+## Files (all in one folder, no subfolders)
+- `index.html`: the whole app
+- `sw.js`: lets it work offline
+- `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`: app name and icon
+- `_headers`: Cloudflare settings (always load the newest version)
+- `README.md`: this file
 
-## להעלות לאינטרנט (פעם אחת, בערך 10 דקות)
+## First time on Cloudflare Pages
+1. dash.cloudflare.com → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Pick your GitHub repository → **Begin setup**.
+3. Framework preset: **None** · Build command: `exit 0` · Build output directory: leave empty (or `/`).
+4. **Save and Deploy**. Your app is at `your-project.pages.dev`.
 
-> ⚠️ גרירת תיקייה ל-Netlify Drop **לא** תעבוד, כי צריך את החלק ששומר את הנתונים. עושים את זה דרך GitHub:
+## Update on GitHub + Cloudflare
+1. Open your repository on GitHub → **Add file → Upload files**.
+2. Drag in all the files → **Commit changes**.
+3. Cloudflare updates the site by itself in about a minute.
+4. On the phone, close the app and open it again (twice if it still shows the old version).
 
-**1. GitHub**
-1. פתח חשבון ב-github.com (אם אין לך).
-2. למעלה: **+** ← **New repository**. תן שם (למשל `my-league`) ולחץ **Create repository**.
-3. לחץ על **uploading an existing file**.
-4. גרור לחלון את **כל 7 הקבצים** שבתיקייה.
-5. לחץ **Commit changes**.
+## Put it on your phone like an app
+Open your pages.dev link in Chrome → **⋮ → Add to Home screen / Install app**.
 
-**2. Netlify**
-1. היכנס ל-netlify.com עם חשבון ה-GitHub שלך.
-2. **Add new project** ← **Import an existing project** ← **GitHub** ← בחר את `my-league`.
-3. אל תשנה כלום ולחץ **Deploy**.
+## Login on several devices
+Settings → **Account & sync** → follow the 5 steps (free Firebase).
+After that, log in with the same account on every device.
 
-**3. סיסמת מנהל** (חשוב!)
-1. ב-Netlify, באתר שלך: **Project configuration** ← **Environment variables** ← **Add a variable**.
-2. Key: `ADMIN_PASSWORD`, Value: הסיסמה שתבחר. שמור.
-3. **Deploys** ← **Trigger deploy** ← **Deploy project** (כדי שהסיסמה תיכנס לתוקף).
-
-זהו! הקישור לאתר מופיע למעלה בדף של Netlify. אפשר לשנות את השם שלו ב-**Domain management**.
-
-## 👋 מי אתה + 💬 צ'אט
-- בכניסה הראשונה לאתר כל אחד כותב שם ובוחר מי הוא (שחקן/מאמן/הורה של הקבוצה, שחקן/מאמן/הורה מקבוצה אחרת, אחר). האתר זוכר.
-- שחקן מקבל לשונית **"אני"** עם הנתונים שלו. מי שלא מהקבוצה לא רואה את **"הקבוצה שלי"**. בדף הבית – "שלום, …" והמשחק הבא.
-- הצ'אט בלי קוד: פותחים בהגדרות ← "צ'אט" ← "הצ'אט פתוח" ← שמור.
-- **5 חדרים:** 1 כולם · 2 שחקני הקבוצה · 3 שחקנים ומאמן · 4-5 – מי שתוסיף בעמוד **צ'אט ← אנשים**, או מי שיודע את קוד החדר (קובעים בהגדרות). מי שהמנהל הוציא – לא חוזר גם עם הקוד.
-- בעמוד "אנשים" רואים כל מי שנכנס לאתר (שם, מי הוא, מתי נכנס לראשונה ולאחרונה), ואפשר להכניס/להוציא מחדרים 2-5, לשנות סוג, לחסום ולמחוק.
-- **ניחושים:** משחקים של 10 הימים הקרובים, 10 דרכים לנקודות + 6 בונוסים (רשות) – הטבלה בעמוד.
-- **סקרים:** 2 עד 32 תשובות (כפתור "+ עוד תשובה"), אפשר לתזמן, ולבחור שסקר יוצג רק לסוגים מסוימים. **ניחושים:** 6 המשחקים הבאים, טבלת ניקוד בעמוד. **אימונים:** רק לשחקנים, מאמנים והורים של הקבוצה.
-
-## 🔑 קודים לצוות
-בהגדרות ← "קודים לצוות". נכנסים איתם דרך המנעול 🔒.
-- **סטטיסטיקאי:** מזין משחקים, תוצאות ובוקס, מוסיף ועורך שחקנים וקבוצות. לא יכול למחוק ולא רואה הגדרות.
-- **מנהל צ'אט:** מנהל את הצ'אט (מחיקה, נעיצה, חסימה, מי בכל חדר), סקרים ולוח אימונים.
-
-## 🔔 התראות
-- מהצ'אט (למי שנכנס לצ'אט): סקר חדש, הודעה נעוצה מהצוות, מישהו ענה לי.
-- כל אחד לוחץ על הפעמון למעלה ובוחר: כשמשחק מתחיל / נגמר, על כל המשחקים או רק קבוצות מסוימות.
-- "התחיל" נשלח כשאתה מסמן משחק כ"משוחק עכשיו", "נגמר" כשאתה מכניס תוצאה סופית.
-- באייפון: קודם "הוסף למסך הבית" ופותחים את האתר מהאייקון.
-- אין מה להגדיר ב-Netlify בשביל זה.
-
-## טיוטה למשחק אחד
-- בעריכת משחק: "טיוטה רק למשחק הזה" – מאפסים/משנים רק אצלך, וכולם רואים את הגרסה הקודמת עד שלוחצים "פרסם את המשחק לכולם".
-
-## איך משתמשים
-- לחץ על **המנעול** למעלה ← הכנס את הסיסמה.
-- **קבוצות** – מוסיפים קבוצות (שם, קיצור, צבע).
-- **שחקנים** – מוסיפים כמה בבת אחת: שורה לכל שחקן, `7 יונתן לוי`.
-- **משחקים** – "משחק חדש", או "יצירת לוח משחקים אוטומטי" לכל העונה.
-- **חובה רק תוצאה.** נתוני שחקנים – רשות. מה שתזין יופיע, ומה שלא – פשוט לא יוצג.
-- בעריכת משחק יש שתי דרכים להזין נתוני שחקנים:
-  - 📋 **טבלה** – בוחרים אילו עמודות (בסיסי / רגיל / מלא, או כל עמודה בנפרד) וממלאים.
-  - 👆 **רישום מהיר** – צופים בסרטון, בוחרים שחקן ולוחצים על הפעולה (קליעה, ריבאונד, אסיסט…). יש כפתור "בטל אחרון".
-  - 🎯 **מפת זריקות** – ברישום המהיר לוחצים על המגרש איפה השחקן זרק, ואז "נכנסה" או "החטאה". האתר מזהה לבד אם זה 2 או 3.
-- הכול נשמר אוטומטית ("נשמר ✓" בפינה).
-- **הגדרות** – שם הליגה, ניקוד בטבלה (ברירת מחדל: ניצחון 2, הפסד 1), גיבוי והורדה, ליגת דוגמה כדי לראות איך זה נראה.
-- **לחיצה על שחקן בבוקס סקור** פותחת כרטיס מלא של המשחק שלו: קליעות שנכנסו והוחטאו, אחוזים, מדדים מתקדמים, השוואה לממוצע העונה ומפת זריקות.
-- בעמוד **שחקנים** יש שלוש תצוגות: ממוצעים, קליעות (נכנסו/ניסיונות/הוחטאו/אחוזים) וסה"כ.
-- אפשר להזין לשחקן **ממוצעים ידניים** (בעריכת שחקן) אם יש לך רק ממוצעים בלי משחק-משחק.
-
-## להתקין כאפליקציה בטלפון
-פותחים את האתר בטלפון ← בתפריט הדפדפן: **הוסף למסך הבית**. הוא ייפתח כמו אפליקציה.
-
-## לנסות לפני ההעלאה
-הכי קל: פתח את הקובץ `league-preview.html` (נשלח בנפרד) – יש בו ליגת דוגמה, וסיסמת המנהל היא `1234`.
-
-אפשר גם לפתוח את `index.html` במחשב. זה "מצב מקומי": הנתונים נשמרים רק בדפדפן הזה, והסיסמה היא `1234`.
-אם הזנת נתונים במצב מקומי: הגדרות ← "הורד גיבוי", ואחרי ההעלאה לאתר האמיתי ← "טען גיבוי".
+## Moving your progress without an account
+Progress tab → **Copy backup**, then on the other device → **Restore** and paste.
