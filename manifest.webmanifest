@@ -1,29 +1,13 @@
 {
-  "name": "Train & Play",
-  "short_name": "Train & Play",
-  "description": "Nitay's training plans + basketball tracker",
+  "name": "הליגה שלנו – סטטיסטיקה",
+  "short_name": "הליגה",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "background_color": "#0d0d10",
-  "theme_color": "#0d0d10",
-  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "he",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
